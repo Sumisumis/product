@@ -1,5 +1,7 @@
+
+import { useContext, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { useEffect } from "react";
+import { NavigationGuardContext } from "../App";
 
 type Props = {
   sidebarOpen: boolean;
@@ -29,12 +31,22 @@ const MENU_SECTIONS = [
     to: "/mypage",
     items: [
       { label: "行ってみたいリスト", to: "/mypage#wishlist" },
-      { label: "設定", to: "/mypage#settings" },
+      { label: "設定", to: "/settings" },
     ],
   },
 ] as const;
 
 export default function Sidebar({ sidebarOpen, closeSidebar }: Props) {
+  const navigation = useContext(NavigationGuardContext);
+
+  const handleNavigation = (path: string) => {
+    if (navigation) {
+      navigation.requestNavigation(path);
+    } else {
+      closeSidebar();
+    }
+  };
+
   useEffect(() => {
     if (!sidebarOpen) return;
 
@@ -55,7 +67,6 @@ export default function Sidebar({ sidebarOpen, closeSidebar }: Props) {
         aria-hidden={!sidebarOpen}
         aria-label="メインメニュー"
       >
-        {/* 閉じるボタン */}
         <button
           type="button"
           className="nav-drawer-close"
@@ -71,17 +82,24 @@ export default function Sidebar({ sidebarOpen, closeSidebar }: Props) {
               <Link
                 to={section.to}
                 className="nav-drawer-section-title"
-                onClick={closeSidebar}
+                onClick={(event) => {
+                  event.preventDefault();
+                  handleNavigation(section.to);
+                }}
               >
                 {section.title}
               </Link>
+
               <ul className="nav-drawer-sublist">
                 {section.items.map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
                       className="nav-drawer-sublink"
-                      onClick={closeSidebar}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        handleNavigation(item.to);
+                      }}
                     >
                       {item.label}
                     </Link>
