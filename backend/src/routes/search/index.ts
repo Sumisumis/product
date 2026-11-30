@@ -6,9 +6,9 @@ const router = Router();
 router.get('/', (req: Request, res: Response) => {
     try {
         // クエリパラメータからキーワードを取得
-        const rawQuery = req.query.q || req.query.keyword;
-
+        // 1. クエリパラメータからキーワード取得
         let keyword = '';
+        const rawQuery = req.query.q || req.query.keyword
 
         if (typeof rawQuery === 'string') {
             keyword = rawQuery.trim().toLowerCase();
