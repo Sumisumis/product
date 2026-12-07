@@ -1,14 +1,21 @@
 
-import { useCallback, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useCallback, useEffect, useState } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
 import {
   FiCalendar,
   FiChevronLeft,
   FiChevronRight,
   FiClock,
+  FiHeart,
   FiInfo,
   FiMapPin,
 } from "react-icons/fi";
+
+import {
+  addFavoriteShop,
+  isFavoriteShop,
+  removeFavoriteShop,
+} from "./components/ShopListStorage";
 
 import storesData from "../../backend/src/mocks/stores.json";
 import sweetsData from "../../backend/src/mocks/sweets.json";
@@ -158,8 +165,24 @@ function HeroSlide({
 
 const Detail = () => {
   const params = useParams<Record<string, string | undefined>>();
+  const location = useLocation();
+
+  // 詳細ページに来る前の画面
+  const returnPath =
+    (location.state as { from?: string } | null)?.from || "/search";
+
   const targetId =
-    params.shopId || Object.values(params)[0] || "shop01";
+    params.storeId || params.shopId || Object.values(params)[0] || "shop01";
+
+  // お気に入り登録状態を読み込む
+  const [isFavorite, setIsFavorite] = useState(() =>
+    isFavoriteShop(targetId)
+  );
+
+  // 店舗が切り替わったときに登録状態を更新する
+  useEffect(() => {
+    setIsFavorite(isFavoriteShop(targetId));
+  }, [targetId]);
 
   const currentStore = (storesData as Store[]).find(
     (store) => store.shopId === targetId
@@ -168,10 +191,11 @@ const Detail = () => {
   if (!currentStore) {
     return (
       <div className="detail-layout">
-        <Link to="/search" className="back-link">
+        <Link to={returnPath} className="back-link">
           <FiChevronLeft />
-          スイーツを探す
+          戻る
         </Link>
+
         <div className="empty-state">
           <h2>店舗が見つかりませんでした</h2>
           <p>
@@ -181,6 +205,17 @@ const Detail = () => {
       </div>
     );
   }
+
+  // お気に入り登録・解除
+  const handleFavoriteClick = () => {
+    if (isFavorite) {
+      removeFavoriteShop(currentStore.shopId);
+      setIsFavorite(false);
+    } else {
+      addFavoriteShop(currentStore.shopId);
+      setIsFavorite(true);
+    }
+  };
 
   const storeSweets = (sweetsData as SweetItem[]).filter(
     (sweet) => sweet.shopId === currentStore.shopId
@@ -219,14 +254,35 @@ const Detail = () => {
 
   return (
     <div className="detail-layout">
-      <Link to="/search" className="back-link">
+      <Link to={returnPath} className="back-link">
         <FiChevronLeft />
-        スイーツを探す
+        戻る
       </Link>
 
       <div className="detail-intro">
         <p className="eyebrow">SHOP INFORMATION</p>
         <h1>{currentStore.shopName}</h1>
+
+        {/* お気に入りボタン */}
+        <button
+          type="button"
+          className={`detail-favorite-button ${
+            isFavorite ? "is-favorite" : ""
+          }`}
+          onClick={handleFavoriteClick}
+          aria-label={
+            isFavorite
+              ? "お気に入りを解除する"
+              : "お気に入りに登録する"
+          }
+          aria-pressed={isFavorite}
+        >
+          <FiHeart
+            size={20}
+            fill={isFavorite ? "currentColor" : "none"}
+          />
+          {isFavorite ? "お気に入り登録済み" : "お気に入りに登録"}
+        </button>
       </div>
 
       <HeroCarousel photos={storePhotos} />

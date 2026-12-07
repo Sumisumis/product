@@ -1,4 +1,3 @@
-
 import { useCallback, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { NavigationGuardContext } from "../App";
@@ -28,6 +27,7 @@ const defaultSettings: SettingsData = {
 const loadSettings = (): SettingsData => {
   try {
     const saved = localStorage.getItem("chocohaco-settings");
+
     return saved
       ? { ...defaultSettings, ...JSON.parse(saved) }
       : defaultSettings;
@@ -47,7 +47,12 @@ const Settings = () => {
   // 保存済みニックネーム
   const [savedNickname, setSavedNickname] = useState(() => {
     const saved = localStorage.getItem("chocohaco-settings");
-    return saved ? JSON.parse(saved).nickname || "" : "";
+
+    try {
+      return saved ? JSON.parse(saved).nickname || "" : "";
+    } catch {
+      return "";
+    }
   });
 
   const [modal, setModal] = useState<"confirm" | "success" | null>(null);
@@ -75,11 +80,15 @@ const Settings = () => {
     reader.readAsDataURL(file);
   };
 
+  // ページ移動時の未保存チェック
   const requestPageChange = useCallback(
     (path: string) => {
       if (path === "/settings") return;
 
-      if (JSON.stringify(settings) !== JSON.stringify(originalSettings)) {
+      if (
+        JSON.stringify(settings) !==
+        JSON.stringify(originalSettings)
+      ) {
         setPendingPath(path);
         setModal("confirm");
       } else {
@@ -97,22 +106,40 @@ const Settings = () => {
     };
   }, [navigation, requestPageChange]);
 
+  // 設定を保存
   const handleSave = () => {
-  localStorage.setItem("chocohaco-settings", JSON.stringify(settings));
+    localStorage.setItem(
+      "chocohaco-settings",
+      JSON.stringify(settings)
+    );
 
-  setOriginalSettings(settings);
-  setSavedNickname(settings.nickname);
+    setOriginalSettings(settings);
+    setSavedNickname(settings.nickname);
 
-  setModal("success");
-};
+    const destination = pendingPath;
 
+    setPendingPath(null);
+
+    if (destination) {
+      // ページ移動のために保存した場合
+      setModal(null);
+      navigate(destination);
+    } else {
+      // 通常の保存の場合
+      setModal("success");
+    }
+  };
+
+  // キャンセル
   const handleCancel = () => {
     setModal(null);
     setPendingPath(null);
   };
 
+  // 保存完了後にマイページへ戻る
   const handleSuccessReturn = () => {
     setModal(null);
+    setPendingPath(null);
     navigate("/mypage");
   };
 
@@ -125,20 +152,26 @@ const Settings = () => {
           {settings.icon ? (
             <img src={settings.icon} alt="ユーザーアイコン" />
           ) : (
-            <span>ユーザー<br />アイコン</span>
+            <span>
+              ユーザー
+              <br />
+              アイコン
+            </span>
           )}
 
           <input
             type="file"
             accept="image/*"
-            onChange={(e) => handleImageChange(e.target.files?.[0])}
+            onChange={(e) =>
+              handleImageChange(e.target.files?.[0])
+            }
             hidden
           />
         </label>
 
         <p className="settings-nickname">
-  {savedNickname || "ニックネーム未設定"}
-</p>
+          {savedNickname || "ニックネーム未設定"}
+        </p>
       </div>
 
       <div className="settings-table">
@@ -146,7 +179,9 @@ const Settings = () => {
           <span>ニックネーム</span>
           <input
             value={settings.nickname}
-            onChange={(e) => updateSetting("nickname", e.target.value)}
+            onChange={(e) =>
+              updateSetting("nickname", e.target.value)
+            }
             placeholder="入力欄"
           />
         </label>
@@ -156,7 +191,9 @@ const Settings = () => {
           <input
             type="email"
             value={settings.email}
-            onChange={(e) => updateSetting("email", e.target.value)}
+            onChange={(e) =>
+              updateSetting("email", e.target.value)
+            }
             placeholder="入力欄"
           />
         </label>
@@ -165,7 +202,9 @@ const Settings = () => {
           <span>住所</span>
           <input
             value={settings.address}
-            onChange={(e) => updateSetting("address", e.target.value)}
+            onChange={(e) =>
+              updateSetting("address", e.target.value)
+            }
             placeholder="入力欄"
           />
         </label>
@@ -175,7 +214,9 @@ const Settings = () => {
           <input
             type="date"
             value={settings.birthday}
-            onChange={(e) => updateSetting("birthday", e.target.value)}
+            onChange={(e) =>
+              updateSetting("birthday", e.target.value)
+            }
           />
         </label>
 
@@ -183,7 +224,9 @@ const Settings = () => {
           <span>年齢</span>
           <select
             value={settings.age}
-            onChange={(e) => updateSetting("age", e.target.value)}
+            onChange={(e) =>
+              updateSetting("age", e.target.value)
+            }
           >
             <option value="">選択式</option>
             {Array.from({ length: 101 }, (_, i) => (
@@ -201,7 +244,9 @@ const Settings = () => {
             <input
               type="file"
               accept="image/*"
-              onChange={(e) => handleImageChange(e.target.files?.[0])}
+              onChange={(e) =>
+                handleImageChange(e.target.files?.[0])
+              }
               hidden
             />
           </label>
@@ -215,7 +260,10 @@ const Settings = () => {
               settings.locationEnabled ? "on" : ""
             }`}
             onClick={() =>
-              updateSetting("locationEnabled", !settings.locationEnabled)
+              updateSetting(
+                "locationEnabled",
+                !settings.locationEnabled
+              )
             }
           >
             {settings.locationEnabled ? "オン" : "オフ"}
@@ -230,7 +278,10 @@ const Settings = () => {
               settings.mailEnabled ? "on" : ""
             }`}
             onClick={() =>
-              updateSetting("mailEnabled", !settings.mailEnabled)
+              updateSetting(
+                "mailEnabled",
+                !settings.mailEnabled
+              )
             }
           >
             {settings.mailEnabled ? "オン" : "オフ"}
@@ -269,23 +320,7 @@ const Settings = () => {
                   <button
                     type="button"
                     className="settings-confirm-button"
-                    onClick={() => {
-                      const destination = pendingPath;
-                      localStorage.setItem(
-                        "chocohaco-settings",
-                        JSON.stringify(settings)
-                      );
-                      setOriginalSettings(settings);
-                      setSavedNickname(settings.nickname);
-                      setModal(null);
-                      setPendingPath(null);
-
-                      if (destination) {
-                        navigate(destination);
-                      } else {
-                        setModal("success");
-                      }
-                    }}
+                    onClick={handleSave}
                   >
                     保存する
                   </button>
@@ -301,7 +336,9 @@ const Settings = () => {
               </>
             ) : (
               <>
-                <p>変更を保存しました</p>
+                <p className="settings-success-message">
+                  ✓ 設定を保存しました！
+                </p>
 
                 <button
                   type="button"

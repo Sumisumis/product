@@ -1,6 +1,10 @@
-
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
 
 import Sidebar from "../components/Sidebar";
 import ShopCard from "../components/ShopCard";
@@ -42,6 +46,8 @@ type Shop = {
 
 export default function SearchResultPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
   const keyword = searchParams.get("keyword") || "";
@@ -51,7 +57,6 @@ export default function SearchResultPage() {
   const [stores, setStores] = useState<ApiStore[]>([]);
   const [loading, setLoading] = useState(false);
 
-  
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
@@ -101,6 +106,9 @@ export default function SearchResultPage() {
   const resultCount =
     searchType === "shops" ? stores.length : sweets.length;
 
+  // 現在の検索結果画面のURLを戻り先として設定
+  const returnPath = `${location.pathname}${location.search}`;
+
   return (
     <div style={styles.body}>
       <Sidebar
@@ -109,6 +117,27 @@ export default function SearchResultPage() {
       />
 
       <main style={styles.main}>
+        {/* 検索画面に戻るボタン */}
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+            padding: "8px 14px",
+            marginBottom: "16px",
+            border: "1px solid #c8b49d",
+            borderRadius: "8px",
+            backgroundColor: "#fffaf3",
+            color: "#654d3b",
+            fontSize: "14px",
+            cursor: "pointer",
+          }}
+        >
+          ← 検索画面に戻る
+        </button>
+
         <div style={styles.searchInfo}>
           <h2 style={styles.searchKeyword}>
             「{keyword}」
@@ -129,6 +158,7 @@ export default function SearchResultPage() {
             <Link
               key={stores[index].shopId}
               to={`/stores/${stores[index].shopId}`}
+              state={{ from: returnPath }}
               style={{
                 textDecoration: "none",
                 color: "inherit",
@@ -143,6 +173,7 @@ export default function SearchResultPage() {
             <Link
               key={sweet.id}
               to={`/stores/${sweet.shopId}`}
+              state={{ from: returnPath }}
               style={{
                 textDecoration: "none",
                 color: "inherit",

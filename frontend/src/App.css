@@ -1398,3 +1398,331 @@ body {
     padding: 26px 16px;
   }
 }
+
+
+/* マイページ：お気に入り店舗一覧 */
+
+.mypage-shop-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.mypage-shop-list-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mypage-sort-select,
+.mypage-edit-button {
+  border: 1px solid #c8b49d;
+  border-radius: 8px;
+  background-color: #fffaf3;
+  color: #654d3b;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.mypage-edit-button {
+  background-color: #80634b;
+  color: #fffaf3;
+}
+
+.mypage-favorite-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.mypage-favorite-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e2d4c3;
+  border-radius: 14px;
+  background-color: #fffaf3;
+  box-shadow: 0 3px 10px rgba(85, 62, 42, 0.08);
+  padding-bottom: 14px;
+}
+
+.mypage-favorite-image {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  background-color: #eee4d8;
+}
+
+.mypage-favorite-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mypage-favorite-name {
+  margin: 12px 48px 0 14px;
+  color: #594332;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.mypage-favorite-heart,
+.mypage-favorite-delete {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background-color: #f0e5d8;
+  color: #8b5e48;
+  cursor: pointer;
+}
+
+.mypage-favorite-delete {
+  background-color: #f4e1dc;
+  color: #a34f43;
+}
+
+.mypage-favorite-heart:hover,
+.mypage-favorite-delete:hover {
+  opacity: 0.75;
+}
+
+.mypage-shop-list-empty {
+  color: #8b7968;
+  text-align: center;
+  padding: 28px 12px;
+}
+
+@media (max-width: 600px) {
+  .mypage-shop-list-header {
+    align-items: flex-start;
+  }
+
+  .mypage-favorite-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mypage-favorite-image {
+    height: 180px;
+  }
+}
+
+
+/* お気に入り編集ページ */
+.favorite-edit-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 900px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 32px 24px;
+  background-color: #f7f1e8;
+  color: #594332;
+}
+
+.favorite-edit-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid #cbb9a5;
+  border-radius: 8px;
+  background-color: #fffaf3;
+  color: #654d3b;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.favorite-edit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.favorite-edit-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px;
+  border: 1px solid #e2d4c3;
+  border-radius: 14px;
+  background-color: #fffaf3;
+  box-shadow: 0 3px 10px rgba(85, 62, 42, 0.08);
+}
+
+.favorite-edit-card-info {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.favorite-edit-card-info h2 {
+  flex: 1;
+  margin: 0;
+  color: #594332;
+  font-size: 18px;
+}
+
+.favorite-edit-image {
+  flex: 0 0 180px;
+  width: 180px;
+  height: 120px;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #eee4d8;
+}
+
+.favorite-edit-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.favorite-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.favorite-edit-heart,
+.favorite-edit-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.favorite-edit-heart {
+  color: #a45d55;
+  background-color: #f5e5df;
+}
+
+.favorite-edit-delete {
+  color: #805b45;
+  background-color: #eee3d5;
+}
+
+.favorite-edit-heart:hover,
+.favorite-edit-delete:hover {
+  opacity: 0.7;
+}
+
+.favorite-edit-empty {
+  padding: 40px 16px;
+  color: #8b7968;
+  text-align: center;
+}
+
+.favorite-edit-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.favorite-edit-footer button {
+  min-width: 160px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: #80634b;
+  color: #fffaf3;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.favorite-edit-footer button:hover {
+  background-color: #654d3b;
+}
+
+@media (max-width: 600px) {
+  .favorite-edit-page {
+    padding: 24px 14px;
+  }
+
+  .favorite-edit-card {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .favorite-edit-card-info {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .favorite-edit-card-info h2 {
+    font-size: 16px;
+  }
+
+  .favorite-edit-image {
+    flex: none;
+    width: 100%;
+    height: 150px;
+  }
+
+  .favorite-edit-actions {
+    gap: 6px;
+  }
+
+  .favorite-edit-heart,
+  .favorite-edit-delete {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* アプリ全体のスクロールバーを非表示にする */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* 設定保存完了メッセージ */
+.settings-success-message {
+  color: #654d3b;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* マイページに戻るボタン */
+.settings-return-button {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #80634b;
+  color: #fffaf3;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.settings-return-button:hover {
+  opacity: 0.85;
+}

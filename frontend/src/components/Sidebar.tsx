@@ -30,7 +30,7 @@ const MENU_SECTIONS = [
     title: "マイページ",
     to: "/mypage",
     items: [
-      { label: "行ってみたいリスト", to: "/mypage#wishlist" },
+      { label: "お気に入りリスト", to: "/mypage/favorites/edit" },
       { label: "設定", to: "/settings" },
     ],
   },

@@ -1,7 +1,15 @@
 
 import { createContext, useCallback, useRef, useState } from "react";
 import Sidebar from "./components/Sidebar";
-import { NavLink, Navigate, Outlet, Route, Routes, useNavigate } from "react-router-dom";
+import {
+  NavLink,
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+  useNavigate,
+} from "react-router-dom";
+
 import Detail from "./Detail";
 import Home from "./Home";
 import Mypage from "./Mypage";
@@ -9,6 +17,8 @@ import Search from "./Search";
 import SearchResultPage from "./pages/SearchResultPage";
 import HowToUse from "./pages/HowToUse";
 import Settings from "./pages/Settings";
+import FavoriteEdit from "./pages/FavoriteEdit";
+
 import "./App.css";
 
 type NavigationHandler = (path: string) => void;
@@ -131,6 +141,10 @@ function App() {
         <Route path="/search-result" element={<SearchResultPage />} />
         <Route path="/how-to-use" element={<HowToUse />} />
         <Route path="/mypage" element={<Mypage />} />
+        <Route
+          path="/mypage/favorites/edit"
+          element={<FavoriteEdit />}
+        />
         <Route path="/settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/home" replace />} />
       </Route>
