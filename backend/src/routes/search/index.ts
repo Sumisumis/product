@@ -3,7 +3,7 @@ import { getIntegratedSearchResults } from '../../controllers/search/index';
 
 const router = Router();
 
-router.get('/', (req: Request, res: Response) => {
+router.get('/', async (req: Request, res: Response) => {
     try {
         // クエリパラメータからキーワードを取得
         // 1. クエリパラメータからキーワード取得
@@ -20,7 +20,7 @@ router.get('/', (req: Request, res: Response) => {
         }
 
         // 検索結果を取得
-        const resultData = getIntegratedSearchResults(keyword);
+        const resultData = await getIntegratedSearchResults(keyword);
 
         // 結果を返す
         return res.json(resultData);
